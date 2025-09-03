@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de IA na Escola</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #222, #0080ff);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button, input {
+      padding: 10px;
+      margin: 10px 5px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #ffdd00;
+      color: #000;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz de IA na Escola</h1>
+  <p id="pergunta"></p>
+  <input type="text" id="resposta" placeholder="Digite sua resposta">
+  <button onclick="checarResposta()">Enviar</button>
+  <p id="feedback"></p>
+  <p id="pontuacao">Pontuação: 0</p>
+
+  <script type="module">
+    import { perguntasAleatorias, checar, atualizarPontuacao } from './quiz.js';
+
+    let listaPerguntas = perguntasAleatorias();
+    let pontuacao = 0;
+    let perguntaAtual = 0;
+
+    function mostrarPergunta() {
+      if(perguntaAtual >= listaPerguntas.length){
+        document.getElementById('pergunta').innerText = "Fim do quiz! Pontuação final: " + pontuacao;
+        document.getElementById('resposta').style.display = 'none';
+        document.querySelector('button').style.display = 'none';
+        return;
+      }
+      document.getElementById('pergunta').innerText = listaPerguntas[perguntaAtual].pergunta;
+      document.getElementById('resposta').value = '';
+      document.getElementById('feedback').innerText = '';
+    }
+
+    mostrarPergunta();
+
+    window.checarResposta = () => {
+      let respostaUsuario = document.getElementById('resposta').value;
+      if(checar(listaPerguntas[perguntaAtual], respostaUsuario)){
+        pontuacao++;
+        document.getElementById('feedback').innerText = "✔️ Correto!";
+      } else {
+        document.getElementById('feedback').innerText = "❌ Errado!";
+      }
+      atualizarPontuacao(pontuacao);
+      perguntaAtual++;
+      setTimeout(mostrarPergunta, 1000);
+    }
+  </script>
+</body>
+</html>
